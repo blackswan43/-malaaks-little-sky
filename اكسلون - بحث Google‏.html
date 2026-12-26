@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malaak's Little Sky</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#17365b;
+      background:linear-gradient(160deg,#dff4ff 0%,#b9dcf7 48%,#e9e5ff 100%);
+      display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+    .stars{position:fixed;inset:0;pointer-events:none;background-image:
+      radial-gradient(#fff 1.4px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);
+      background-size:90px 90px,140px 140px;background-position:0 0,40px 55px;opacity:.7}
+    .card{position:relative;width:min(100%,520px);padding:34px 25px;border:1px solid #ffffffb8;
+      border-radius:30px;background:#ffffffb8;box-shadow:0 18px 55px #5279a333;text-align:center;backdrop-filter:blur(10px)}
+    h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,43px);margin:0 0 8px;color:#315b89;direction:ltr}
+    .subtitle{margin:0 0 25px;color:#58799b;font-size:15px}
+    .decor{font-size:32px;letter-spacing:10px;margin:8px 0 22px}
+    label{display:block;text-align:right;margin:15px 0 7px;font-weight:bold;color:#345b82}
+    input,textarea{width:100%;border:1px solid #c5d9ec;border-radius:14px;padding:13px 14px;
+      background:#ffffffd9;font:inherit;color:#244768;outline:none}
+    textarea{min-height:120px;resize:vertical}
+    .gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .gift{border:1px solid #c5d9ec;background:#f8fcff;border-radius:15px;padding:12px 4px;
+      font-size:25px;cursor:pointer}
+    .gift span{display:block;font-size:12px;margin-top:5px;color:#527294}
+    .gift.selected{background:#d9edff;border:2px solid #6d9dca}
+    button.send{margin-top:20px;width:100%;border:0;border-radius:16px;padding:15px;
+      background:#527eae;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+    #notice{display:none;margin-top:15px;padding:12px;border-radius:12px;background:#e5f6ed;color:#276444}
+    .note{font-size:11px;color:#66819b;margin-top:18px;line-height:1.7}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="card">
+    <div class="decor">✦ ☾ ✧</div>
+    <h1>Malaak's Little Sky</h1>
+    <p class="subtitle">اتركوا لي هدية صغيرة وكلمة حلوة تحت سمائي 💙</p>
+    <label>اختاروا هديتكم</label>
+    <div class="gifts">
+      <button class="gift selected" type="button" data-gift="نجمة">⭐<span>نجمة</span></button>
+      <button class="gift" type="button" data-gift="قمر">🌙<span>قمر</span></button>
+      <button class="gift" type="button" data-gift="زهرة">🌷<span>زهرة</span></button>
+      <button class="gift" type="button" data-gift="هدية">🎁<span>هدية</span></button>
+    </div>
+    <form id="giftForm">
+      <label for="sender">اسمك (اختياري)</label>
+      <input id="sender" maxlength="40" placeholder="من صاحب/ة الهدية؟">
+      <label for="message">رسالتك لملاك</label>
+      <textarea id="message" maxlength="1000" placeholder="اكتب/ي لملاك شيئًا لطيفًا..."></textarea>
+      <button class="send" type="submit">أرسلوا هديتي ✨</button>
+    </form>
+    <div id="notice" role="status">وصلت هديتك! شكرًا لك 💙 (تأكيد تجريبي فقط)</div>
+    <p class="note">هذه نسخة واجهة تجريبية. الإرسال هنا لا يحفظ الرسائل ولا يرسلها إلى ملاك.</p>
+  </main>
+  <script>
+    let selectedGift = "نجمة";
+    document.querySelectorAll(".gift").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".gift").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected"); selectedGift = btn.dataset.gift;
+    }));
+    document.getElementById("giftForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("notice").style.display = "block";
+    });
+  </script>
+</body>
+</html>
